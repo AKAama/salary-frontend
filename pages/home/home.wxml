@@ -1,0 +1,74 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <view class="user-info">
+      <view class="avatar">{{userInfo.username[0]}}</view>
+      <view class="info">
+        <text class="name">{{userInfo.username}}</text>
+        <text class="role">{{userInfo.role}}</text>
+      </view>
+    </view>
+    <view class="logout" bindtap="handleLogout">退出</view>
+  </view>
+
+  <!-- Stats Cards -->
+  <view class="stats">
+    <view class="stat-card" bindtap="goToEmployeeList">
+      <text class="stat-value">{{stats.employeeCount}}</text>
+      <text class="stat-label">员工数</text>
+    </view>
+    <view class="stat-card" bindtap="goToEmployeeList">
+      <text class="stat-value">{{stats.departmentCount}}</text>
+      <text class="stat-label">部门数</text>
+    </view>
+    <view class="stat-card" bindtap="goToPayrollList">
+      <text class="stat-value">{{stats.payrollCount}}</text>
+      <text class="stat-label">工资单</text>
+    </view>
+    <view class="stat-card" bindtap="goToPaymentList">
+      <text class="stat-value">{{stats.pendingPayment}}</text>
+      <text class="stat-label">待发薪</text>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="section">
+    <view class="section-title">快捷操作</view>
+    <view class="actions">
+      <view class="action-item" bindtap="goToEmployeeList">
+        <view class="action-icon">👥</view>
+        <text class="action-text">员工管理</text>
+      </view>
+      <view class="action-item" bindtap="goToGeneratePayroll">
+        <view class="action-icon">💰</view>
+        <text class="action-text">生成工资单</text>
+      </view>
+      <view class="action-item" bindtap="goToPayrollList">
+        <view class="action-icon">📋</view>
+        <text class="action-text">工资单列表</text>
+      </view>
+      <view class="action-item" bindtap="goToPaymentList">
+        <view class="action-icon">📱</view>
+        <text class="action-text">发薪记录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Recent Payrolls -->
+  <view class="section">
+    <view class="section-title">最近工资单</view>
+    <view class="payroll-list">
+      <view class="payroll-item" wx:for="{{recentPayrolls}}" wx:key="id">
+        <view class="payroll-info">
+          <text class="payroll-month">{{item.month}}</text>
+          <text class="payroll-count">{{item.total_count}}人</text>
+        </view>
+        <view class="payroll-amount">¥{{item.total_amount}}</view>
+      </view>
+      <view class="empty" wx:if="{{recentPayrolls.length === 0}}">
+        <text>暂无工资单</text>
+      </view>
+    </view>
+  </view>
+</view>

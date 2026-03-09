@@ -1,0 +1,97 @@
+/* pages/employee/list/list.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.search-bar {
+  background-color: #fff;
+  padding: 20rpx 30rpx;
+}
+
+.search-input {
+  background-color: #f5f5f5;
+  padding: 20rpx 30rpx;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.employee-list {
+  margin-top: 20rpx;
+}
+
+.employee-item {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 1rpx;
+}
+
+.employee-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #1890ff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.employee-info {
+  flex: 1;
+}
+
+.employee-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.employee-detail {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.employee-status {
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 4rpx;
+}
+
+.employee-status.active {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.employee-status.inactive {
+  background-color: #fff1f0;
+  color: #ff4d4f;
+}
+
+.empty, .loading, .no-more {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+}
+
+.add-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 40rpx;
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #1890ff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  box-shadow: 0 4rpx 12rpx rgba(24, 144, 255, 0.4);
+}

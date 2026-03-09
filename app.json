@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/employee/list/list",
+    "pages/employee/add/add",
+    "pages/employee/edit/edit",
+    "pages/salary/template/template",
+    "pages/payroll/list/list",
+    "pages/payroll/generate/generate",
+    "pages/payroll/pay/pay",
+    "pages/payment/list/list"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "薪资管理",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#666666",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/employee/list/list",
+        "text": "员工"
+      },
+      {
+        "pagePath": "pages/payroll/list/list",
+        "text": "工资单"
+      },
+      {
+        "pagePath": "pages/payment/list/list",
+        "text": "发薪记录"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,39 @@
+<!--pages/employee/list/list.wxml-->
+<view class="container">
+  <!-- Search Bar -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索员工姓名、手机号" bindconfirm="onSearch" />
+  </view>
+
+  <!-- Employee List -->
+  <view class="employee-list">
+    <view class="employee-item" wx:for="{{employees}}" wx:key="id" bindtap="goToEdit" data-id="{{item.id}}">
+      <view class="employee-avatar">{{item.name[0]}}</view>
+      <view class="employee-info">
+        <view class="employee-name">{{item.name}}</view>
+        <view class="employee-detail">{{item.phone}} | {{item.position || '未设置职位'}}</view>
+      </view>
+      <view class="employee-status {{item.status ? 'active' : 'inactive'}}">
+        {{item.status ? '在职' : '离职'}}
+      </view>
+    </view>
+
+    <!-- Empty State -->
+    <view class="empty" wx:if="{{employees.length === 0 && !loading}}">
+      <text>暂无员工</text>
+    </view>
+
+    <!-- Loading -->
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- No More -->
+    <view class="no-more" wx:if="{{!hasMore && employees.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+
+  <!-- Add Button -->
+  <view class="add-btn" bindtap="goToAdd">+</view>
+</view>
