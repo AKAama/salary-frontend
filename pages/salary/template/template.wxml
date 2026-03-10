@@ -1,0 +1,69 @@
+<!--pages/salary/template/template.wxml-->
+<view class="container">
+  <!-- Template List -->
+  <view class="template-list">
+    <view class="template-item" wx:for="{{templates}}" wx:key="id">
+      <view class="template-info">
+        <text class="template-name">{{item.name}}</text>
+        <text class="template-desc">{{item.description || '暂无描述'}}</text>
+        <view class="template-badges">
+          <text class="badge" wx:if="{{item.is_default}}">默认</text>
+          <text class="badge">{{item.items.length}}个项目</text>
+        </view>
+      </view>
+      <view class="template-actions">
+        <text class="delete-btn" bindtap="deleteTemplate" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{templates.length === 0 && !loading}}">
+      <text>暂无薪资模板</text>
+    </view>
+  </view>
+
+  <!-- Add Button -->
+  <view class="add-btn" bindtap="openModal">+</view>
+
+  <!-- Add Modal -->
+  <view class="modal {{showModal ? 'show' : ''}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text>创建薪资模板</text>
+        <text class="close" bindtap="closeModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="label">模板名称 *</text>
+          <input class="input" placeholder="请输入模板名称" value="{{formData.name}}" bindinput="onNameInput" />
+        </view>
+        <view class="form-group">
+          <text class="label">描述</text>
+          <input class="input" placeholder="请输入描述" value="{{formData.description}}" bindinput="onDescriptionInput" />
+        </view>
+        <view class="form-group">
+          <text class="label">设为默认</text>
+          <switch checked="{{formData.isDefault}}" bindchange="onDefaultChange" />
+        </view>
+
+        <view class="items-section">
+          <view class="items-header">
+            <text>薪资项目</text>
+            <text class="add-item" bindtap="addItem">+ 添加项目</text>
+          </view>
+          <view class="item-row" wx:for="{{formData.items}}" wx:key="index">
+            <input class="item-name" placeholder="项目名称" value="{{item.name}}" bindinput="onItemNameInput" data-index="{{index}}" />
+            <picker mode="selector" range="{{itemTypes}}" bindchange="onItemTypeChange" data-index="{{index}}">
+              <view class="item-type">{{itemTypes[itemTypeValues.indexOf(item.item_type)]}}</view>
+            </picker>
+            <text class="remove-item" bindtap="removeItem" data-index="{{index}}">×</text>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="btn btn-default" bindtap="closeModal">取消</button>
+        <button class="btn btn-primary" bindtap="handleSubmit">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

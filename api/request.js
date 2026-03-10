@@ -66,9 +66,20 @@ export const api = {
 
   // Salary Template
   getSalaryTemplates: () => request({ url: '/salary/templates', method: 'GET' }),
+  getSalaryTemplate: (id) => request({ url: `/salary/templates/${id}`, method: 'GET' }),
   createSalaryTemplate: (data) => request({ url: '/salary/templates', method: 'POST', data }),
   updateSalaryTemplate: (id, data) => request({ url: `/salary/templates/${id}`, method: 'PUT', data }),
   deleteSalaryTemplate: (id) => request({ url: `/salary/templates/${id}`, method: 'DELETE' }),
+
+  // Salary Records
+  getSalaryRecords: (employeeId) => request({ url: `/salary/records/${employeeId}`, method: 'GET' }),
+  createSalaryRecord: (data) => request({ url: '/salary/records', method: 'POST', data }),
+  deleteSalaryRecord: (id) => request({ url: `/salary/records/${id}`, method: 'DELETE' }),
+
+  // WeChat Config
+  getWeChatConfig: () => request({ url: '/wechat/config', method: 'GET' }),
+  createWeChatConfig: (data) => request({ url: '/wechat/config', method: 'POST', data }),
+  updateWeChatConfig: (id, data) => request({ url: `/wechat/config/${id}`, method: 'PUT', data }),
 
   // Payroll
   getPayrolls: (params) => request({ url: '/payrolls', method: 'GET', data: params }),

@@ -1,0 +1,30 @@
+<!--pages/payment/list/list.wxml-->
+<view class="container">
+  <view class="payment-list">
+    <view class="payment-item" wx:for="{{payments}}" wx:key="id">
+      <view class="payment-info">
+        <view class="payment-header">
+          <text class="payment-amount">¥{{item.amount}}</text>
+          <text class="payment-status {{getStatusClass(item.status)}}">{{getStatusText(item.status)}}</text>
+        </view>
+        <view class="payment-detail" wx:if="{{item.error_message}}">
+          <text class="error">{{item.error_message}}</text>
+        </view>
+        <view class="payment-time">
+          <text>{{item.created_at}}</text>
+        </view>
+      </view>
+      <view class="payment-actions" wx:if="{{item.status === 'failed'}}">
+        <text class="retry-btn" bindtap="retryPayment" data-id="{{item.id}}">重试</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{payments.length === 0 && !loading}}">
+      <text>暂无发薪记录</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

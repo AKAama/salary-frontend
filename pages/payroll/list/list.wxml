@@ -1,0 +1,33 @@
+<!--pages/payroll/list/list.wxml-->
+<view class="container">
+  <!-- Payroll List -->
+  <view class="payroll-list">
+    <view class="payroll-item" wx:for="{{payrolls}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="payroll-info">
+        <view class="payroll-header">
+          <text class="payroll-month">{{item.month}}</text>
+          <text class="payroll-status {{getStatusClass(item.status)}}">{{getStatusText(item.status)}}</text>
+        </view>
+        <view class="payroll-stats">
+          <text class="stat">人数: {{item.total_count}}人</text>
+          <text class="stat">金额: ¥{{item.total_amount}}</text>
+        </view>
+        <view class="payroll-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+      </view>
+      <view class="payroll-actions" wx:if="{{item.status === 'generated'}}" catchtap="payPayroll" data-id="{{item.id}}">
+        <text class="pay-btn">发薪</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{payrolls.length === 0 && !loading}}">
+      <text>暂无工资单</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- Generate Button -->
+  <view class="add-btn" bindtap="goToGenerate">生成</view>
+</view>

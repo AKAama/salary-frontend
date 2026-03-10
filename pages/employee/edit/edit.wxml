@@ -1,0 +1,64 @@
+<!--pages/employee/edit/edit.wxml-->
+<view class="container">
+  <view class="form">
+    <view class="form-group">
+      <text class="label">姓名 *</text>
+      <input class="input" placeholder="请输入姓名" value="{{name}}" bindinput="onNameInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">手机号 *</text>
+      <input class="input" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">身份证号</text>
+      <input class="input" placeholder="请输入身份证号" value="{{idCard}}" bindinput="onIdCardInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">邮箱</text>
+      <input class="input" placeholder="请输入邮箱" value="{{email}}" bindinput="onEmailInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">部门</text>
+      <picker mode="selector" range="{{departments}}" range-key="name" bindchange="onDepartmentChange">
+        <view class="picker">
+          {{departments[selectedDepartmentIndex]?.name || '请选择部门'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="label">入职日期</text>
+      <picker mode="date" value="{{entryDate}}" bindchange="onDateChange">
+        <view class="picker">
+          {{entryDate || '请选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="label">职位</text>
+      <input class="input" placeholder="请输入职位" value="{{position}}" bindinput="onPositionInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">微信OpenID</text>
+      <input class="input" placeholder="用于发薪" value="{{wechatOpenid}}" bindinput="onWechatOpenidInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">微信实名</text>
+      <input class="input" placeholder="微信实名" value="{{wechatRealName}}" bindinput="onWechatRealNameInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">在职状态</text>
+      <switch checked="{{status}}" bindchange="onStatusChange" />
+    </view>
+
+    <button class="btn btn-primary" bindtap="handleSubmit" loading="{{loading}}">保存</button>
+  </view>
+</view>

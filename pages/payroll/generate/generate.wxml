@@ -1,0 +1,31 @@
+<!--pages/payroll/generate/generate.wxml-->
+<view class="container">
+  <view class="form">
+    <view class="form-group">
+      <text class="label">工资月份 *</text>
+      <picker mode="date" fields="month" value="{{month}}" bindchange="onMonthChange">
+        <view class="picker">
+          {{month || '请选择月份'}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <text class="label">选择部门</text>
+      <checkbox-group bindchange="onDepartmentChange">
+        <label class="checkbox-item" wx:for="{{departments}}" wx:key="id">
+          <checkbox value="{{index}}" checked="{{selectedDepartments.indexOf(index) > -1}}" />
+          <text>{{item.name}}</text>
+        </label>
+      </checkbox-group>
+      <text class="hint">不选择则包含所有部门</text>
+    </view>
+
+    <view class="form-group">
+      <text class="label">备注</text>
+      <input class="input" placeholder="请输入备注" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+
+    <button class="btn btn-primary" bindtap="handleGenerate" loading="{{loading}}">生成工资单</button>
+  </view>
+</view>
